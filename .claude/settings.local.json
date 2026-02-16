@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(netstat:*)",
+      "Bash(docker logs:*)",
+      "Bash(docker-compose restart:*)",
+      "Bash(docker-compose down:*)",
+      "Bash(docker-compose up:*)",
+      "Bash(curl:*)",
+      "Bash(npm run type-check:*)",
+      "Bash(python -m json.tool:*)",
+      "Bash(docker exec eventify-db /opt/mssql-tools18/bin/sqlcmd:*)",
+      "Bash(echo \"=== Test 1: Sin filtros de fecha ===\" curl -s \"http://localhost:5000/api/events?status=Published\")",
+      "Bash(grep -E '\"\"Title\"\"|\"\"StartDate\"\"|TotalCount' echo \"\" echo \"=== Test 2: Filtro startDate=2024-01-01 \\(eventos que terminan después\\) ===\" curl -s \"http://localhost:5000/api/events?status=Published&startDate=2024-01-01\")",
+      "Bash(grep -E '\"\"Title\"\"|\"\"StartDate\"\"|TotalCount' echo \"\" echo \"=== Test 3: Filtro startDate=2026-01-01 \\(eventos que terminan después de 2026\\) ===\" curl -s \"http://localhost:5000/api/events?status=Published&startDate=2026-01-01\")",
+      "Bash(grep -E '\"\"Title\"\"|\"\"StartDate\"\"|TotalCount' echo \"\" echo \"=== Test 4: Filtro endDate=2024-12-31 \\(eventos que comienzan antes\\) ===\" curl -s \"http://localhost:5000/api/events?status=Published&endDate=2024-12-31\")",
+      "Bash(grep -E '\"\"Title\"\"|\"\"StartDate\"\"|TotalCount' echo \"\" echo \"=== Test 5: Rango completo startDate=2024-01-01&endDate=2024-12-31 ===\" curl -s \"http://localhost:5000/api/events?status=Published&startDate=2024-01-01&endDate=2024-12-31\")",
+      "Bash(docker exec:*)",
+      "Bash(echo \"=== Test 1: Sin filtros de fecha ===\" curl -s \"http://localhost:5000/api/events?status=Published&pageSize=20\")",
+      "Bash(head -n 10 echo \"\" echo \"=== Test 2: startDate=2024-01-01 \\(eventos que terminan después\\) ===\" curl -s \"http://localhost:5000/api/events?status=Published&startDate=2024-01-01&pageSize=20\")",
+      "Bash(head -n 10 echo \"\" echo \"=== Test 3: startDate=2026-01-01 \\(solo eventos 2026\\) ===\" curl -s \"http://localhost:5000/api/events?status=Published&startDate=2026-01-01&pageSize=20\")",
+      "Bash(head -n 10 echo \"\" echo \"=== Test 4: endDate=2024-12-31 \\(eventos de 2024\\) ===\" curl -s \"http://localhost:5000/api/events?status=Published&endDate=2024-12-31&pageSize=20\")",
+      "Bash(head -n 10 echo \"\" echo \"=== Test 5: startDate=2024-06-01&endDate=2024-12-31 \\(eventos entre junio y dic 2024\\) ===\" curl -s \"http://localhost:5000/api/events?status=Published&startDate=2024-06-01&endDate=2024-12-31&pageSize=20\")",
+      "Bash(__NEW_LINE_6eca47f5c3498533__ echo \"\")",
+      "Bash(__NEW_LINE_dfee519689f6e39a__ echo \"\")",
+      "Bash(__NEW_LINE_b83f82b6c99ca3c9__ echo \"\")",
+      "Bash(__NEW_LINE_f2c42097132b8b1b__ echo \"\")",
+      "Bash(echo \"Test 1: Sin filtros de fecha - Todos los eventos\" curl -s \"http://localhost:5000/api/events?pageSize=20\")",
+      "Bash(echo \"\" echo \"Test 2: startDate=2024-01-01 \\(eventos que terminan después del 1 de enero 2024\\)\" curl -s \"http://localhost:5000/api/events?startDate=2024-01-01&pageSize=20\")",
+      "Bash(echo \"\" echo \"Test 3: startDate=2026-01-01 \\(solo eventos de 2026\\)\" curl -s \"http://localhost:5000/api/events?startDate=2026-01-01&pageSize=20\")",
+      "Bash(echo \"\" echo \"Test 4: endDate=2024-12-31 \\(eventos que comienzan antes del 31 dic 2024\\)\" curl -s \"http://localhost:5000/api/events?endDate=2024-12-31&pageSize=20\")",
+      "Bash(echo \"\" echo \"Test 5: Rango 2024 completo\" curl -s \"http://localhost:5000/api/events?startDate=2024-01-01&endDate=2024-12-31&pageSize=20\")"
+    ]
+  }
+}
